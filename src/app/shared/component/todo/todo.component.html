@@ -1,0 +1,46 @@
+<div class="container mt-4">
+    <h2 class="text-success">Todo List :- </h2>
+  <div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="form-group">
+            <label for="todoItem">TodoItem</label>
+            <input type="text" #todoItem class="form-control">
+        </div>
+
+        <button 
+        *ngIf="!isInEditMode"
+        (click)="onAdd()"
+        class="btn-block" mat-raised-button color="primary">Add TodoItem</button>
+        <button 
+        *ngIf="isInEditMode"
+        (click)="onUpdate()"
+        class="btn-block" mat-raised-button color="accent">Update TodoItem</button>
+    </div>
+    <div class="col-md-7 offset-md-1">
+      <div class="card">
+        <h3 class="m-2">Todo List :-</h3>
+        <div class="card-body">
+          <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between" *ngFor="let todo of todoArr, trackBy: trackById">
+                <h3>{{todo.todoItem}}</h3>
+
+                <div>
+                    <button 
+                    (click)="onEdit(todo)"
+                    class="mr-2" mat-mini-fab color="primary">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+
+                    <button
+                    (click)="onRemove(todo.todoId)"
+                    mat-mini-fab color="warn">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

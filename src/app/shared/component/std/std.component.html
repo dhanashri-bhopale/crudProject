@@ -1,0 +1,74 @@
+
+<div class="container mt-4">
+    <h2 class="text-success">Student List :- </h2>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" #fname class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" #lname class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" #email class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Contact</label>
+                <input type="text" #contact class="form-control">
+            </div>
+
+            <button
+            *ngIf="!isInEditMode"
+            (click)="onAdd()"
+            class="btn-block" mat-raised-button color="primary">Add Student</button>
+            <button 
+            *ngIf="isInEditMode"
+            (click)="onUpdate()"
+            class="btn-block" mat-raised-button color="accent">Update Student</button>
+
+        </div>
+        <div class="col-md-7 offset-md-1">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>FullName</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Edit</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let std of stdArr, trackBy: trackById">
+                            <td>{{std.fname}} {{std.lname}}</td>
+                            <td>{{std.email}}</td>
+                            <td>{{std.contact}}</td>
+                            <td>
+                                <button
+                                (click)="onEdit(std)"
+                             mat-mini-fab color="primary">
+                            <mat-icon>edit</mat-icon>
+                            </button>
+                            </td>
+                            <td>
+                                <button
+                                (click)="onRemove(std.id)"
+                             mat-mini-fab color="warn">
+                            <mat-icon>delete</mat-icon>
+                            </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
